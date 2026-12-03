@@ -1,0 +1,72 @@
+name: Deploy platform (Bicep)
+
+# Manual on purpose: infrastructure changes should be a deliberate act.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Parameter set
+        type: choice
+        options: [dev, prod]
+        default: dev
+      deployApps:
+        description: Also deploy the 9 container apps (images must already be in ACR)
+        type: boolean
+        default: false
+      imageTag:
+        description: Image tag when deployApps is true
+        default: latest
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Lint Bicep
+        run: az bicep build --file infra/azure/main.bicep --stdout > /dev/null
+
+      - name: Build secure parameter file
+        env:
+          PG_ADMIN_PASSWORD: ${{ secrets.PG_ADMIN_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          SERVICE_PASSWORDS_JSON: ${{ secrets.SERVICE_PASSWORDS_JSON }}
+        run: |
+          jq -n \
+            --arg pg "$PG_ADMIN_PASSWORD" \
+            --arg jwt "$JWT_SECRET" \
+            --argjson sp "$SERVICE_PASSWORDS_JSON" \
+            --argjson apps "${{ inputs.deployApps }}" \
+            --arg tag "${{ inputs.imageTag }}" \
+            '{"$schema":"https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#","contentVersion":"1.0.0.0","parameters":{pgAdminPassword:{value:$pg},jwtSecret:{value:$jwt},servicePasswords:{value:$sp},deployApps:{value:$apps},imageTag:{value:$tag}}}' \
+            > "$RUNNER_TEMP/secure.parameters.json"
+
+      - name: What-if
+        run: |
+          az deployment group what-if \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --template-file infra/azure/main.bicep \
+            --parameters @infra/azure/main.${{ inputs.environment }}.parameters.json @"$RUNNER_TEMP/secure.parameters.json"
+
+      - name: Deploy
+        run: |
+          az deployment group create \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "gha-${{ github.run_id }}" \
+            --template-file infra/azure/main.bicep \
+            --parameters @infra/azure/main.${{ inputs.environment }}.parameters.json @"$RUNNER_TEMP/secure.parameters.json" \
+            --query properties.outputs
+
+      - name: Remove secure parameter file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/secure.parameters.json"

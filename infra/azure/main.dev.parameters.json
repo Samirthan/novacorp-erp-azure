@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "value": "novacorp" },
+    "pgSkuName": { "value": "Standard_B1ms" },
+    "pgTier": { "value": "Burstable" },
+    "pgStorageGb": { "value": 32 },
+    "pgHighAvailability": { "value": false },
+    "pgGeoRedundantBackup": { "value": false },
+    "zoneRedundant": { "value": false },
+    "acrSku": { "value": "Standard" },
+    "kvPurgeProtection": { "value": false },
+    "minReplicasCritical": { "value": 1 },
+    "minReplicasDefault": { "value": 1 },
+    "maxReplicas": { "value": 3 },
+    "logRetentionDays": { "value": 30 }
+  }
+}

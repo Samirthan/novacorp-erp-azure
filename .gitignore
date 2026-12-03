@@ -9,3 +9,10 @@ frontend/dist/
 GitOps/
 .env.example
 .claude/skills/
+.env
+*.secrets.json
+secure.parameters.json
+novacorp-secure-*.json
+*.pem
+*.pfx
+.novacorp/

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "value": "novacorp" },
+    "pgSkuName": { "value": "Standard_D2ds_v5" },
+    "pgTier": { "value": "GeneralPurpose" },
+    "pgStorageGb": { "value": 128 },
+    "pgHighAvailability": { "value": true },
+    "pgGeoRedundantBackup": { "value": true },
+    "zoneRedundant": { "value": true },
+    "acrSku": { "value": "Premium" },
+    "kvPurgeProtection": { "value": true },
+    "minReplicasCritical": { "value": 2 },
+    "minReplicasDefault": { "value": 2 },
+    "maxReplicas": { "value": 10 },
+    "logRetentionDays": { "value": 90 }
+  }
+}

@@ -1,0 +1,89 @@
+name: Build and deploy apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/**'
+      - 'frontend/**'
+      - '.github/workflows/build-and-deploy-apps.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-apps
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.sha }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { app: api-gateway, context: services/api-gateway }
+          - { app: identity-service, context: services/identity-service }
+          - { app: inventory-service, context: services/inventory-service }
+          - { app: sales-service, context: services/sales-service }
+          - { app: master-data-service, context: services/master-data-service }
+          - { app: reporting-service, context: services/reporting-service }
+          - { app: procurement-service, context: services/procurement-service }
+          - { app: finance-service, context: services/finance-service }
+          - { app: frontend, context: frontend }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build in ACR
+        run: |
+          az acr build \
+            --registry "${{ vars.ACR_NAME }}" \
+            --image "${{ matrix.app }}:${TAG}" \
+            --image "${{ matrix.app }}:latest" \
+            "${{ matrix.context }}"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Roll out new revisions
+        run: |
+          ACR_SERVER=$(az acr show -n "${{ vars.ACR_NAME }}" --query loginServer -o tsv)
+          for app in identity-service master-data-service inventory-service sales-service reporting-service procurement-service finance-service api-gateway frontend; do
+            echo "== $app"
+            az containerapp update \
+              --name "$app" \
+              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+              --image "$ACR_SERVER/$app:${TAG}" \
+              --revision-suffix "r${GITHUB_RUN_NUMBER}" \
+              --query properties.latestRevisionName -o tsv
+          done
+
+      - name: Smoke test gateway
+        run: |
+          FQDN=$(az containerapp show -n api-gateway -g "${{ vars.AZURE_RESOURCE_GROUP }}" --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$FQDN/actuator/health" || true)
+            echo "attempt $i -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "Gateway did not become healthy" >&2
+          exit 1

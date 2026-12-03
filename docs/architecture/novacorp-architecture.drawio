@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="NovaCorp ERP Azure Architecture" id="novacorp-arch">
+    <mxGraphModel dx="1700" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1120" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="region" value="Azure Region (assigned region)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="1660" height="715" as="geometry" />
+        </mxCell>
+        <mxCell id="vnet" value="Virtual Network (VNet)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="310" width="1100" height="625" as="geometry" />
+        </mxCell>
+        <mxCell id="env" value="Azure Container Apps Environment (VNet-integrated subnet)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="345" width="1040" height="355" as="geometry" />
+        </mxCell>
+        <mxCell id="svcgrp" value="Domain microservices (autoscaling replicas)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="575" width="1000" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="datasub" value="Data subnet (private access only)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="772" width="1040" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="rightlbl" value="Azure platform services" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="322" width="430" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="mongrp" value="Monitoring, security and recovery" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=none;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="490" width="430" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="NovaCorp ERP - Azure Architecture" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="28" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Users: 2,000 employees&lt;br&gt;(head office, branches, factories)&lt;br&gt;Web browser · Mobile app (optional) · VPN for remote staff" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#EEEEEE;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="530" y="20" width="500" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fd" value="Azure Front Door + WAF&lt;br&gt;TLS termination · DDoS protection · web filtering" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="520" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="entra" value="Microsoft Entra ID&lt;br&gt;SSO · MFA · RBAC" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="150" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="GitHub&lt;br&gt;repository" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#EEEEEE;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="150" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="actions" value="GitHub Actions&lt;br&gt;test · scan · build" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#EEEEEE;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="150" width="290" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" value="React Frontend (ERP portal)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="385" width="360" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway (Spring Cloud Gateway)&lt;br&gt;JWT validation · rate limiting · routing" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="470" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="svc0" value="Identity&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="125" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc1" value="Inventory&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="263" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc2" value="Sales&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="401" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc3" value="Master Data&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="539" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc4" value="Reporting&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="677" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc5" value="Procurement&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="815" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="svc6" value="Finance&lt;br&gt;Service" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="953" y="610" width="125" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pe" value="Private Endpoints + Private DNS" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="718" width="340" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="Azure Database for&lt;br&gt;PostgreSQL&lt;br&gt;(relational data)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="115" y="805" width="225" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Azure Managed Redis&lt;br&gt;(cache, rate limiting)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="805" width="225" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eh" value="Azure Event Hubs&lt;br&gt;(event streaming)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="625" y="805" width="225" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="blob" value="Azure Blob Storage&lt;br&gt;(documents, reports)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="805" width="225" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" value="Azure Container Registry (ACR)&lt;br&gt;images built and stored" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="350" width="430" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="kv" value="Azure Key Vault&lt;br&gt;secrets, keys, certificates" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="420" width="430" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="Azure Monitor&lt;br&gt;Application Insights · Log Analytics" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="525" width="390" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="def" value="Microsoft Defender for Cloud" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="590" width="390" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sent" value="Microsoft Sentinel (optional SIEM)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="655" width="390" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="bak" value="Azure Backup (recovery and DR)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="720" width="390" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem" value="On-premises (factory / branch)&lt;br&gt;ExpressRoute or site-to-site VPN (optional)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#EEEEEE;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1010" width="330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="dr" value="Secondary Azure region&lt;br&gt;(disaster recovery)" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#DCE8F5;fontSize=12;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1010" width="330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Legend:  solid arrow = request / data flow  ·  dashed arrow = identity, secrets, telemetry, recovery  ·  dashed box = boundary&lt;br&gt;Numbered flow:  1 HTTPS request  ·  2 SSO / MFA sign-in  ·  3 edge to portal  ·  4 portal to API gateway  ·  5 gateway to services&lt;br&gt;6 private data access  ·  7 secrets via managed identity  ·  8 logs and metrics  ·  A push image  ·  B pull image" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1000" width="860" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="users" target="fd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=8 6;startArrow=block;startFill=1;" edge="1" parent="1" source="fd" target="entra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="fd" target="frontend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="frontend" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.6700;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="gateway" target="svcgrp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="svcgrp" target="pe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="pe" target="datasub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="github" target="actions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="actions" target="acr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.0915;entryDx=0;entryDy=0;" edge="1" parent="1" source="acr" target="env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=1.0000;exitY=0.2887;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=8 6;" edge="1" parent="1" source="env" target="kv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=1.0000;exitY=0.8310;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=8 6;" edge="1" parent="1" source="env" target="mongrp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.1500;entryY=1.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=8 6;startArrow=block;startFill=1;" edge="1" parent="1" source="onprem" target="vnet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="sketch=1;curveFitting=1;jiggle=2;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=2;exitX=0.4864;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=8 6;" edge="1" parent="1" source="vnet" target="dr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="1" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="789" y="114" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="2" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="449" y="157" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="3" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="789" y="289" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="4" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="789" y="441" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="5" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="789" y="541" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="6" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="621" y="688" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bA" value="A" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1436" y="274" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bB" value="B" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1159" y="351" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="7" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1159" y="421" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="8" style="sketch=1;curveFitting=1;jiggle=2;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;ellipse;fillColor=#ffffff;fontSize=12;fontStyle=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1159" y="614" width="22" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
