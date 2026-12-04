@@ -1,12 +1,6 @@
-name: Build and deploy apps
+﻿name: Build and deploy apps
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'services/**'
-      - 'frontend/**'
-      - '.github/workflows/build-and-deploy-apps.yml'
   workflow_dispatch:
 
 permissions:
@@ -87,3 +81,4 @@ jobs:
           done
           echo "Gateway did not become healthy" >&2
           exit 1
+
